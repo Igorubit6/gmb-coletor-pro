@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMB Coletor Pro — Coletor de Dados do Google Meu Negócio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">📍</div>
+        <div class="brand-text">
+          <h1>GMB Coletor <span>Pro</span></h1>
+          <p>Google Meu Negócio</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="tab-dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-tab="tab-coletar">
+          <span class="nav-icon">🔍</span> Coletar Empresas
+        </button>
+        <button class="nav-item" data-tab="tab-leads">
+          <span class="nav-icon">🗂️</span> Minhas Empresas
+          <span class="nav-badge" id="nav-leads-count">0</span>
+        </button>
+        <button class="nav-item" data-tab="tab-prospectadas">
+          <span class="nav-icon">✅</span> Já Prospectadas
+          <span class="nav-badge" id="nav-prospected-count">0</span>
+        </button>
+        <button class="nav-item" data-tab="tab-config">
+          <span class="nav-icon">⚙️</span> Configurações
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mode-pill" id="mode-pill">
+          <span class="dot"></span><span id="mode-pill-text">Modo Simulação</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTEÚDO ===================== -->
+    <main class="content">
+
+      <!-- ========== DASHBOARD ========== -->
+      <section class="tab active" id="tab-dashboard">
+        <header class="page-header">
+          <div>
+            <h2>Dashboard</h2>
+            <p>Visão geral das empresas coletadas do Google Meu Negócio</p>
+          </div>
+          <button class="btn btn-primary" id="btn-goto-coletar">🔍 Nova Coleta</button>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">🏢</div>
+            <div>
+              <span class="stat-value" id="stat-total">0</span>
+              <span class="stat-label">Empresas coletadas</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">🌐</div>
+            <div>
+              <span class="stat-value" id="stat-no-website">0</span>
+              <span class="stat-label">Sem website</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">🚩</div>
+            <div>
+              <span class="stat-value" id="stat-unclaimed">0</span>
+              <span class="stat-label">Perfis não reivindicados</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon yellow">⭐</div>
+            <div>
+              <span class="stat-value" id="stat-avg-rating">0.0</span>
+              <span class="stat-label">Média de avaliações</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-columns">
+          <div class="panel">
+            <h3>Top Nichos</h3>
+            <ul class="rank-list" id="rank-niches"><li class="empty">Nenhuma coleta ainda</li></ul>
+          </div>
+          <div class="panel">
+            <h3>Top Cidades</h3>
+            <ul class="rank-list" id="rank-cities"><li class="empty">Nenhuma coleta ainda</li></ul>
+          </div>
+          <div class="panel">
+            <h3>Últimas empresas coletadas</h3>
+            <ul class="recent-list" id="recent-leads"><li class="empty">Nenhuma coleta ainda</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== COLETAR ========== -->
+      <section class="tab" id="tab-coletar">
+        <header class="page-header">
+          <div>
+            <h2>Coletar Empresas</h2>
+            <p>Busque empresas por nicho e cidade no Google Meu Negócio / Google Maps</p>
+          </div>
+        </header>
+
+        <div class="panel">
+          <form id="search-form" class="search-form">
+            <div class="field">
+              <label for="input-niche">Nicho / Segmento</label>
+              <input type="text" id="input-niche" placeholder="Ex: dentista, mecânica, restaurante..." required>
+            </div>
+            <div class="field">
+              <label for="input-city">Cidade</label>
+              <input type="text" id="input-city" placeholder="Ex: Curitiba, São Paulo..." required>
+            </div>
+            <div class="field field-small">
+              <label for="input-limit">Quantidade</label>
+              <input type="number" id="input-limit" min="1" max="50" value="10">
+            </div>
+            <button type="submit" class="btn btn-primary btn-search" id="btn-search">
+              🚀 Iniciar Coleta
+            </button>
+          </form>
+
+          <div class="search-options">
+            <label class="checkbox">
+              <input type="checkbox" id="opt-no-website"> Somente empresas <strong>sem website</strong>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="opt-unclaimed"> Somente perfis <strong>não reivindicados</strong>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel terminal-panel">
+          <div class="terminal-header">
+            <h3>🖥️ Console do Coletor</h3>
+            <button class="btn btn-ghost btn-sm" id="btn-clear-terminal">Limpar</button>
+          </div>
+          <div class="terminal" id="terminal">
+            <div class="t-line t-system">[SISTEMA] Aguardando início da coleta...</div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </section>
+
+      <!-- ========== LEADS / EMPRESAS ========== -->
+      <section class="tab" id="tab-leads">
+        <header class="page-header">
+          <div>
+            <h2>Minhas Empresas</h2>
+            <p>Todas as empresas coletadas, com filtros e exportação</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="btn-export-csv">📥 Exportar CSV</button>
+            <button class="btn btn-danger-ghost" id="btn-clear-all">🗑️ Limpar tudo</button>
+          </div>
+        </header>
+
+        <div class="panel">
+          <div class="filters-row">
+            <input type="text" id="filter-search" class="filter-input" placeholder="🔎 Buscar por nome, telefone ou endereço...">
+            <select id="filter-niche"><option value="">Todos os nichos</option></select>
+            <select id="filter-city"><option value="">Todas as cidades</option></select>
+            <select id="filter-status">
+              <option value="">Todos os status</option>
+              <option value="no-website">Sem website</option>
+              <option value="unclaimed">Não reivindicado</option>
+              <option value="no-social">Sem redes sociais</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="leads-table">
+              <thead>
+                <tr>
+                  <th>Empresa</th>
+                  <th>Cidade</th>
+                  <th>Telefone</th>
+                  <th>Avaliação</th>
+                  <th>Website</th>
+                  <th>Reivindicado</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody">
+                <tr><td colspan="7" class="empty-table">Nenhuma empresa coletada ainda. Vá em <strong>Coletar Empresas</strong> para começar!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== JÁ PROSPECTADAS ========== -->
+      <section class="tab" id="tab-prospectadas">
+        <header class="page-header">
+          <div>
+            <h2>Já Prospectadas</h2>
+            <p>Empresas que você já abordou. A coleta ignora automaticamente qualquer empresa desta lista.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="btn-export-prospected">📥 Exportar CSV</button>
+            <button class="btn btn-danger-ghost" id="btn-clear-prospected">🗑️ Limpar tudo</button>
+          </div>
+        </header>
+
+        <div class="panel">
+          <h3>➕ Adicionar empresas já prospectadas</h3>
+          <p class="hint">Cole uma empresa por linha. Você pode colar só o <strong>nome</strong>, ou usar
+            <strong>Nome ; Cidade ; Telefone</strong> (separado por ponto-e-vírgula). Quanto mais dados, mais precisa fica a detecção.</p>
+          <textarea id="prospected-input" class="textarea" rows="5"
+            placeholder="Ex:&#10;Clínica Sorriso Vivo ; Curitiba ; (41) 3322-7788&#10;Auto Center Roda Viva ; Curitiba&#10;Pizzaria do João"></textarea>
+          <div class="config-actions">
+            <button class="btn btn-primary" id="btn-add-prospected">Adicionar à lista</button>
+            <span class="hint" id="prospected-add-feedback"></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="filters-row filters-row--single">
+            <input type="text" id="prospected-search" class="filter-input" placeholder="🔎 Buscar nas prospectadas...">
+          </div>
+          <div class="table-wrap">
+            <table class="leads-table">
+              <thead>
+                <tr>
+                  <th>Empresa</th>
+                  <th>Cidade</th>
+                  <th>Telefone</th>
+                  <th>Marcada em</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="prospected-tbody">
+                <tr><td colspan="5" class="empty-table">Nenhuma empresa prospectada ainda. Marque empresas em <strong>Minhas Empresas</strong> ou cole acima.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CONFIGURAÇÕES ========== -->
+      <section class="tab" id="tab-config">
+        <header class="page-header">
+          <div>
+            <h2>Configurações</h2>
+            <p>Escolha entre o modo simulação (grátis) ou conecte uma API real</p>
+          </div>
+        </header>
+
+        <div class="panel">
+          <h3>Modo de Coleta</h3>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="api-mode" value="simulation" checked>
+              <div class="radio-card-body">
+                <strong>🧪 Modo Simulação</strong>
+                <p>Usa banco de dados local com empresas fictícias. Ideal para testar sem custos.</p>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="api-mode" value="real">
+              <div class="radio-card-body">
+                <strong>⚡ Modo API Real</strong>
+                <p>Coleta dados reais do Google Maps usando sua chave de API.</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel" id="api-config-panel" style="display:none;">
+          <h3>Configuração da API</h3>
+          <div class="config-grid">
+            <div class="field">
+              <label for="config-provider">Provedor</label>
+              <select id="config-provider">
+                <option value="serpapi">SerpAPI (100 buscas grátis/mês)</option>
+                <option value="apify">Apify (US$5 grátis/mês)</option>
+                <option value="outscraper">Outscraper (500 leads grátis/mês)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="config-api-key">Chave de API (Token)</label>
+              <input type="password" id="config-api-key" placeholder="Cole sua chave aqui...">
+            </div>
+            <div class="field">
+              <label for="config-cors-proxy">CORS Proxy (opcional)</label>
+              <input type="text" id="config-cors-proxy" placeholder="Use: /proxy?url=">
+              <small>Rodando com <code>python server.py</code>, use <strong>/proxy?url=</strong> (proxy local embutido, sem terceiros).</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Integração Google Sheets (Webhook)</h3>
+          <div class="config-grid">
+            <div class="field">
+              <label for="config-webhook">URL do Webhook (Make.com / Zapier)</label>
+              <input type="text" id="config-webhook" placeholder="https://hook.us1.make.com/...">
+              <small>Cada empresa coletada será enviada automaticamente para este webhook.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-actions">
+          <button class="btn btn-primary" id="btn-save-config">💾 Salvar Configurações</button>
+          <span class="save-feedback" id="save-feedback"></span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================== MODAL DETALHES ===================== -->
+  <div class="modal-overlay" id="lead-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Detalhes da Empresa</h3>
+        <button class="modal-close" id="btn-close-modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"><!-- preenchido via JS --></div>
+      <div class="modal-footer">
+        <a href="#" target="_blank" rel="noopener" class="btn btn-google" id="btn-open-google">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/>
+          </svg>
+          Ver Ficha no Google
+        </a>
+        <button class="btn btn-success" id="btn-modal-prospected">✅ Marcar como prospectada</button>
+        <button class="btn btn-secondary" id="btn-modal-close-2">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="mockDatabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
