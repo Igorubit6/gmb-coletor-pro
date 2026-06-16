@@ -25,6 +25,7 @@ ALLOWED_HOSTS = {
     "api.apify.com",
     "api.app.outscraper.com",
     "api.outscraper.com",
+    "api.anthropic.com",
 }
 
 
@@ -33,6 +34,8 @@ class AppHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/proxy"):
             self._handle_proxy("GET")
+        elif self.path.startswith("/api/scrape"):
+            self._handle_scrape()
         else:
             super().do_GET()
 
@@ -58,7 +61,8 @@ class AppHandler(SimpleHTTPRequestHandler):
             body = self.rfile.read(length) if length else None
 
         headers = {"User-Agent": "GMB-Coletor-Pro/1.0"}
-        for h in ("Content-Type", "X-API-KEY", "Authorization"):
+        for h in ("Content-Type", "X-API-KEY", "Authorization",
+                  "x-api-key", "anthropic-version", "anthropic-beta"):
             if self.headers.get(h):
                 headers[h] = self.headers[h]
 
@@ -80,6 +84,31 @@ class AppHandler(SimpleHTTPRequestHandler):
             self.wfile.write(payload)
         except Exception as e:
             self._send_json(502, {"error": f"Falha ao contatar a API: {e}"})
+
+    def _handle_scrape(self):
+        query_str = urllib.parse.urlparse(self.path).query
+        params = urllib.parse.parse_qs(query_str)
+        q = (params.get("q") or [""])[0]
+        limit = int((params.get("limit") or ["10"])[0])
+
+        if not q:
+            self._send_json(400, {"error": "Parametro 'q' de pesquisa nao informado."})
+            return
+
+        try:
+            log_msg = f"Iniciando coleta local: '{q}' com limite {limit}."
+            print(log_msg)
+            import scraper
+            results = scraper.scrape_google_maps(q, limit, headless=True)
+            self._send_json(200, results)
+        except ImportError as ie:
+            print(f"Erro de importacao: {ie}")
+            self._send_json(500, {
+                "error": "Bibliotecas de raspagem local nao instaladas. Por favor, execute no seu terminal: pip install playwright && python -m playwright install chromium"
+            })
+        except Exception as e:
+            print(f"Erro na raspagem: {e}")
+            self._send_json(500, {"error": f"Erro na raspagem local: {str(e)}"})
 
     def _send_json(self, status, obj):
         payload = json.dumps(obj).encode("utf-8")

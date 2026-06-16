@@ -35,12 +35,24 @@
           <span class="nav-icon">✅</span> Já Prospectadas
           <span class="nav-badge" id="nav-prospected-count">0</span>
         </button>
+        <button class="nav-item" data-tab="tab-crm">
+          <span class="nav-icon">📈</span> CRM (Funil)
+          <span class="nav-badge" id="nav-crm-count">0</span>
+        </button>
+        <button class="nav-item" data-tab="tab-agenda">
+          <span class="nav-icon">📅</span> Agenda
+          <span class="nav-badge" id="nav-agenda-count">0</span>
+        </button>
         <button class="nav-item" data-tab="tab-config">
           <span class="nav-icon">⚙️</span> Configurações
         </button>
       </nav>
 
       <div class="sidebar-footer">
+        <label class="current-user-wrap">
+          <span>👤 Você</span>
+          <select id="current-user"><option value="">(sem equipe)</option></select>
+        </label>
         <div class="mode-pill" id="mode-pill">
           <span class="dot"></span><span id="mode-pill-text">Modo Simulação</span>
         </div>
@@ -252,6 +264,117 @@
         </div>
       </section>
 
+      <!-- ========== CRM (FUNIL DE VENDAS) ========== -->
+      <section class="tab" id="tab-crm">
+        <header class="page-header">
+          <div>
+            <h2>CRM — Funil de Vendas</h2>
+            <p>Movimente as empresas pelas etapas, arrastando os cards entre as colunas.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="btn-crm-add">➕ Adicionar empresa</button>
+            <button class="btn btn-secondary" id="btn-crm-import">⬇️ Importar prospectadas</button>
+            <button class="btn btn-secondary" id="btn-crm-export">📥 Exportar CSV</button>
+          </div>
+        </header>
+
+        <!-- Métricas do funil -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">📈</div>
+            <div>
+              <span class="stat-value" id="crm-stat-total">0</span>
+              <span class="stat-label">No funil</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon yellow">💰</div>
+            <div>
+              <span class="stat-value" id="crm-stat-pipeline">R$ 0</span>
+              <span class="stat-label">Valor em negociação</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">🏆</div>
+            <div>
+              <span class="stat-value" id="crm-stat-won">R$ 0</span>
+              <span class="stat-label">Contratos fechados</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">🎯</div>
+            <div>
+              <span class="stat-value" id="crm-stat-conv">0%</span>
+              <span class="stat-label">Taxa de conversão</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quadro Kanban -->
+        <div class="kanban-board" id="kanban-board"><!-- colunas via JS --></div>
+
+        <!-- Assistente de IA -->
+        <div class="panel ai-panel">
+          <div class="ai-header">
+            <h3>🤖 Assistente de IA do CRM</h3>
+            <span class="ai-status" id="ai-status">IA não configurada</span>
+          </div>
+          <p class="hint">O assistente analisa todas as empresas do seu funil (a "planilha" do CRM) e responde
+            em linguagem natural. Configure a chave da IA em <strong>Configurações</strong>.</p>
+
+          <div class="ai-quick">
+            <button class="btn btn-ghost btn-sm ai-suggest" data-prompt="Analise meu funil de vendas e me diga em quais empresas eu deveria focar hoje e por quê.">📊 Onde focar hoje?</button>
+            <button class="btn btn-ghost btn-sm ai-suggest" data-prompt="Para cada empresa na etapa 'Reunião Marcada', sugira uma mensagem curta e persuasiva de confirmação por WhatsApp.">💬 Mensagens p/ reuniões</button>
+            <button class="btn btn-ghost btn-sm ai-suggest" data-prompt="Faça um resumo do meu funil: quantas empresas em cada etapa, gargalos e próximos passos recomendados.">🔎 Resumo do funil</button>
+            <button class="btn btn-ghost btn-sm ai-suggest" data-prompt="Liste as empresas paradas há mais tempo sem avançar de etapa e sugira como reaquecer cada uma.">🔥 Reaquecer leads</button>
+          </div>
+
+          <div class="ai-chat" id="ai-chat">
+            <div class="ai-msg ai-msg-bot">Olá! Configure sua chave de IA nas Configurações e eu passo a analisar o seu funil. Pergunte o que quiser ou use os atalhos acima.</div>
+          </div>
+
+          <form class="ai-input-row" id="ai-form">
+            <input type="text" id="ai-input" class="filter-input" placeholder="Ex: qual empresa tem maior potencial de fechar?" autocomplete="off">
+            <button type="submit" class="btn btn-primary" id="ai-send">Enviar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========== AGENDA / CALENDÁRIO ========== -->
+      <section class="tab" id="tab-agenda">
+        <header class="page-header">
+          <div>
+            <h2>Agenda</h2>
+            <p>Tarefas e próximos passos do funil, organizados por data.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="btn-enable-notif">🔔 Ativar notificações</button>
+          </div>
+        </header>
+
+        <div class="agenda-banner" id="agenda-banner" style="display:none;"></div>
+
+        <div class="agenda-grid">
+          <div class="panel">
+            <h3>⏰ Tarefas pendentes (hoje e atrasadas)</h3>
+            <ul class="agenda-today" id="agenda-today"><li class="empty">Nenhuma tarefa pendente. 🎉</li></ul>
+            <p class="hint">Defina a <strong>data do próximo passo</strong> em cada empresa do CRM para que ela apareça aqui e no calendário.</p>
+          </div>
+
+          <div class="panel">
+            <div class="calendar-head">
+              <button class="btn btn-ghost btn-sm" id="cal-prev">‹</button>
+              <h3 id="calendar-title" style="margin:0;text-transform:capitalize;">—</h3>
+              <button class="btn btn-ghost btn-sm" id="cal-next">›</button>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <div class="calendar-day-tasks" id="calendar-day-tasks">
+              <p class="hint">Clique em um dia para ver as tarefas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ========== CONFIGURAÇÕES ========== -->
       <section class="tab" id="tab-config">
         <header class="page-header">
@@ -287,6 +410,7 @@
             <div class="field">
               <label for="config-provider">Provedor</label>
               <select id="config-provider">
+                <option value="local">Coletor Local (Grátis, sem chaves - Playwright)</option>
                 <option value="serpapi">SerpAPI (100 buscas grátis/mês)</option>
                 <option value="apify">Apify (US$5 grátis/mês)</option>
                 <option value="outscraper">Outscraper (500 leads grátis/mês)</option>
@@ -300,6 +424,35 @@
               <label for="config-cors-proxy">CORS Proxy (opcional)</label>
               <input type="text" id="config-cors-proxy" placeholder="Use: /proxy?url=">
               <small>Rodando com <code>python server.py</code>, use <strong>/proxy?url=</strong> (proxy local embutido, sem terceiros).</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>👥 Equipe / Usuários</h3>
+          <p class="hint">Cadastre as pessoas do time (prospecção, closer, gestor…). Depois você define quem é o
+            <strong>responsável</strong> por cada empresa no CRM e pode <strong>passar o bastão</strong> (ex: da prospecção para o closer).</p>
+          <div class="user-add-row">
+            <input type="text" id="user-name-input" class="filter-input" placeholder="Nome (ex: Maria)">
+            <input type="text" id="user-role-input" class="filter-input" placeholder="Função (ex: Closer)">
+            <button class="btn btn-primary" id="btn-add-user">Adicionar</button>
+          </div>
+          <ul class="users-list" id="users-list"><li class="empty">Nenhum membro ainda.</li></ul>
+        </div>
+
+        <div class="panel">
+          <h3>🤖 Inteligência Artificial (Assistente do CRM)</h3>
+          <div class="config-grid">
+            <div class="field">
+              <label for="config-ai-provider">Provedor de IA</label>
+              <select id="config-ai-provider">
+                <option value="anthropic">Claude (Anthropic) — recomendado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="config-ai-key">Chave da API de IA</label>
+              <input type="password" id="config-ai-key" placeholder="sk-ant-...">
+              <small>Crie em console.anthropic.com. A chave fica só no seu navegador. Requer rodar com <code>python server.py</code>.</small>
             </div>
           </div>
         </div>
@@ -341,6 +494,22 @@
         </a>
         <button class="btn btn-success" id="btn-modal-prospected">✅ Marcar como prospectada</button>
         <button class="btn btn-secondary" id="btn-modal-close-2">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL CRM (CARD) ===================== -->
+  <div class="modal-overlay" id="crm-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="crm-modal-title">Empresa no Funil</h3>
+        <button class="modal-close" id="btn-close-crm-modal">✕</button>
+      </div>
+      <div class="modal-body" id="crm-modal-body"><!-- preenchido via JS --></div>
+      <div class="modal-footer">
+        <a href="#" target="_blank" rel="noopener" class="btn btn-google" id="btn-crm-google">📍 Ver no Google</a>
+        <button class="btn btn-danger-ghost" id="btn-crm-delete">🗑️ Remover do funil</button>
+        <button class="btn btn-primary" id="btn-crm-save">💾 Salvar</button>
       </div>
     </div>
   </div>
