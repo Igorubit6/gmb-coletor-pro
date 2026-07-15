@@ -91,6 +91,70 @@ def scrape_website_for_details(url):
         
     return email, social
 
+def extract_reviews(page, max_reviews=5):
+    """Extrai avaliacoes reais (autor, estrelas, texto) da aba 'Avaliacoes'
+    da ficha do Google Maps. Usadas como depoimentos reais no site gerado."""
+    testimonials = []
+    try:
+        tabs = page.locator('button[role="tab"]').all()
+        reviews_tab = None
+        for t in tabs:
+            label = (t.get_attribute("aria-label") or "") + " " + (t.inner_text() or "")
+            if re.search(r"avalia", label, re.I):
+                reviews_tab = t
+                break
+        if not reviews_tab:
+            return testimonials
+
+        reviews_tab.click()
+        page.wait_for_timeout(1800)
+        page.mouse.wheel(0, 2500)
+        page.wait_for_timeout(1200)
+
+        candidates = []
+        seen_ids = set()
+        for card in page.locator('div[data-review-id]').all():
+            review_id = card.get_attribute('data-review-id')
+            if not review_id or review_id in seen_ids:
+                continue
+            seen_ids.add(review_id)
+
+            author = ""
+            try:
+                author_el = card.locator('.d4r55').first
+                if author_el.count() > 0:
+                    author = clean_text(author_el.inner_text()).split(' - ')[0].strip()
+            except Exception:
+                pass
+
+            stars = 0
+            try:
+                star_el = card.locator('span[role="img"][aria-label*="estrela"]').first
+                if star_el.count() > 0:
+                    m = re.search(r'(\d+)', star_el.get_attribute('aria-label') or '')
+                    if m:
+                        stars = int(m.group(1))
+            except Exception:
+                pass
+
+            text = ""
+            try:
+                text_el = card.locator('.wiI7pd').first
+                if text_el.count() > 0:
+                    text = clean_text(text_el.inner_text())
+            except Exception:
+                pass
+
+            if author and text:
+                candidates.append({"author": author, "rating": stars, "text": text})
+
+        # Prioriza as avaliacoes mais positivas pra servirem de depoimento/prova social
+        candidates.sort(key=lambda r: r["rating"], reverse=True)
+        testimonials = candidates[:max_reviews]
+    except Exception as e:
+        log(f"Não foi possível extrair avaliações com texto: {e}", "warn")
+    return testimonials
+
 def extract_place_details(page, url):
     try:
         # Extrai Place ID da URL
@@ -212,6 +276,28 @@ def extract_place_details(page, url):
         except Exception:
             pass
             
+        # Fotos do perfil (usadas para identidade visual do site: cor de marca + galeria)
+        photos = []
+        try:
+            imgs = page.locator('img[src*="googleusercontent.com"]').all()
+            seen = set()
+            for img_el in imgs:
+                src = img_el.get_attribute("src")
+                if not src or src in seen:
+                    continue
+                size_match = re.search(r'=w(\d+)-h(\d+)', src)
+                if size_match and int(size_match.group(1)) < 200:
+                    continue  # ignora avatares pequenos (foto de quem avaliou, icones, etc.)
+                seen.add(src)
+                photos.append(src)
+                if len(photos) >= 6:
+                    break
+        except Exception:
+            pass
+
+        # Avaliacoes reais com texto (para depoimentos no site gerado)
+        testimonials = extract_reviews(page)
+
         # Enriquecimento com e-mails e redes sociais
         email = ""
         social = {"instagram": "", "facebook": "", "linkedin": ""}
@@ -247,6 +333,8 @@ def extract_place_details(page, url):
             "hours": hours,
             "description": "",
             "social": social,
+            "photos": photos,
+            "testimonials": testimonials,
             "placeId": place_id,
             "googleMapsUrl": url,
             "lat": lat,
@@ -272,13 +360,16 @@ def scrape_google_maps(query, limit=10, headless=True):
         context = browser.new_context(user_agent=user_agent, viewport={"width": 1280, "height": 800})
         page = context.new_page()
         
-        search_url = f"https://www.google.com/maps/search/{urllib.parse.quote(query)}"
+        if query.startswith("http://") or query.startswith("https://") or "google.com/maps" in query:
+            search_url = query
+        else:
+            search_url = f"https://www.google.com/maps/search/{urllib.parse.quote(query)}"
         log("Carregando o Google Maps...", "system")
         page.goto(search_url, wait_until="domcontentloaded")
         
         # Caso 1: Redirecionado direto para a ficha de um único local
         current_url = page.url
-        if "/maps/place/" in current_url:
+        if "/maps/place/" in current_url or "/maps/place/" in search_url:
             log("Fui redirecionado diretamente para a ficha do estabelecimento.", "info")
             page.wait_for_selector('h1', timeout=8000)
             lead = extract_place_details(page, current_url)

@@ -12,3 +12,11 @@ Thumbs.db
 
 # Dependências (caso adicione build no futuro)
 node_modules/
+
+# Conteúdo gerado pelo app (não faz parte do código — é criado em cada máquina)
+Venda Site - GMB/
+Formularios - GMB/
+
+# Atalhos do Windows e arquivos pessoais/de clientes
+*.lnk
+PDF - Passo a passo site/

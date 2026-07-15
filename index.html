@@ -43,6 +43,12 @@
           <span class="nav-icon">📅</span> Agenda
           <span class="nav-badge" id="nav-agenda-count">0</span>
         </button>
+        <button class="nav-item" data-tab="tab-mensagens">
+          <span class="nav-icon">💬</span> Mensagens
+        </button>
+        <button class="nav-item" data-tab="tab-formularios">
+          <span class="nav-icon">📝</span> Formulários
+        </button>
         <button class="nav-item" data-tab="tab-config">
           <span class="nav-icon">⚙️</span> Configurações
         </button>
@@ -155,6 +161,20 @@
               <input type="checkbox" id="opt-unclaimed"> Somente perfis <strong>não reivindicados</strong>
             </label>
           </div>
+        </div>
+
+        <div class="panel" style="margin-top: 20px;">
+          <h3>📍 Coletar Empresa Específica (URL)</h3>
+          <p class="hint">Cole a URL da ficha do Google Maps da empresa para extrair seus dados e adicioná-la às suas empresas.</p>
+          <form id="single-collect-form" class="search-form" style="margin-top: 12px;">
+            <div class="field" style="flex: 2;">
+              <label for="input-single-url">URL da Ficha do Google Maps</label>
+              <input type="url" id="input-single-url" placeholder="Ex: https://www.google.com/maps/place/... ou https://maps.app.goo.gl/..." required>
+            </div>
+            <button type="submit" class="btn btn-site btn-search" id="btn-search-single" style="margin-top: 0; align-self: flex-end; height: var(--input-h);">
+              🔍 Coletar Empresa
+            </button>
+          </form>
         </div>
 
         <div class="panel terminal-panel">
@@ -329,6 +349,15 @@
             <button class="btn btn-ghost btn-sm ai-suggest" data-prompt="Liste as empresas paradas há mais tempo sem avançar de etapa e sugira como reaquecer cada uma.">🔥 Reaquecer leads</button>
           </div>
 
+          <div class="ai-file-import">
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 0;">
+              📁 Escolher Planilha/Arquivo (.csv, .txt)
+              <input type="file" id="ai-file-input" accept=".csv,.txt" style="display:none;">
+            </label>
+            <span class="hint" id="ai-file-name" style="margin-left: 10px; margin-bottom: 0; display: inline-block; vertical-align: middle;">Nenhum arquivo selecionado</span>
+            <button class="btn btn-success btn-sm" id="btn-ai-process-file" style="display:none; margin-left: auto;">🚀 Importar e Organizar no CRM com IA</button>
+          </div>
+
           <div class="ai-chat" id="ai-chat">
             <div class="ai-msg ai-msg-bot">Olá! Configure sua chave de IA nas Configurações e eu passo a analisar o seu funil. Pergunte o que quiser ou use os atalhos acima.</div>
           </div>
@@ -372,6 +401,95 @@
               <p class="hint">Clique em um dia para ver as tarefas.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- ========== MENSAGENS ========== -->
+      <section class="tab" id="tab-mensagens">
+        <header class="page-header">
+          <div>
+            <h2>Mensagens</h2>
+            <p>Fluxos de abordagem em etapas, cada uma com variações — pra ir avançando na conversa e evitar mandar sempre o texto idêntico. Sem disparo automático: você escolhe, copia e cola no WhatsApp.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-msg-new-flow">➕ Novo Fluxo</button>
+        </header>
+
+        <div class="panel">
+          <div class="config-grid">
+            <div class="field">
+              <label for="msg-business-select">Preencher com os dados de</label>
+              <select id="msg-business-select">
+                <option value="">— Nenhuma (ver com {{placeholders}}) —</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint">Placeholders disponíveis: <code>{{nome}}</code>, <code>{{cidade}}</code>, <code>{{categoria}}</code>, <code>{{nota}}</code>, <code>{{avaliacoes}}</code>, <code>{{endereco}}</code>. Selecione uma empresa acima pra ver as mensagens já preenchidas antes de copiar.</p>
+        </div>
+
+        <div class="msg-flow-tabs" id="msg-flow-tabs"><!-- preenchido via JS --></div>
+        <div id="msg-steps-list"><!-- preenchido via JS --></div>
+      </section>
+
+      <!-- ========== FORMULÁRIOS ========== -->
+      <section class="tab" id="tab-formularios">
+        <header class="page-header">
+          <div>
+            <h2>Formulários</h2>
+            <p>Gere um formulário de coleta de requisitos pra mandar pro cliente depois da venda (mudanças no site, ou outros serviços no futuro). Sem conta Google necessária — gera um formulário próprio, ou as perguntas prontas pra colar no Google Forms.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-form-new-template">➕ Novo Modelo</button>
+        </header>
+
+        <div class="panel">
+          <h3>Gerar formulário</h3>
+          <div class="config-grid">
+            <div class="field">
+              <label for="form-template-select">Tipo de formulário</label>
+              <select id="form-template-select"><!-- preenchido via JS --></select>
+            </div>
+            <div class="field">
+              <label for="form-business-select">Empresa</label>
+              <select id="form-business-select">
+                <option value="">— Empresa personalizada —</option>
+              </select>
+            </div>
+          </div>
+          <div class="config-grid" id="form-custom-business-fields">
+            <div class="field">
+              <label for="form-custom-name">Nome da empresa</label>
+              <input type="text" id="form-custom-name" placeholder="Nome do cliente/empresa">
+            </div>
+            <div class="field">
+              <label for="form-custom-phone">WhatsApp do cliente (opcional)</label>
+              <input type="text" id="form-custom-phone" placeholder="(11) 99999-9999">
+            </div>
+          </div>
+          <div class="msg-step-actions" style="margin-top:6px">
+            <button class="btn btn-site" id="btn-form-generate-html">📄 Gerar Formulário (HTML)</button>
+            <button class="btn btn-secondary" id="btn-form-copy-questions">📋 Copiar perguntas pro Google Forms</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Guia de Entrega (passo a passo pro cliente)</h3>
+          <p class="hint">Documento didático explicando o que o cliente precisa fazer — comprar o domínio, nos avisar, liberar o acesso técnico (sem precisar dar senha) e aguardar o site entrar no ar. Usa a empresa selecionada acima.</p>
+          <div class="config-grid">
+            <div class="field">
+              <label for="form-deadline-input">Prazo de entrega</label>
+              <input type="text" id="form-deadline-input" value="3 a 4 dias úteis (pode variar conforme os ajustes solicitados)">
+            </div>
+          </div>
+          <div class="msg-step-actions" style="margin-top:6px">
+            <button class="btn btn-site" id="btn-form-generate-guide">📅 Gerar Guia de Entrega</button>
+          </div>
+        </div>
+
+        <div id="form-templates-list"><!-- preenchido via JS --></div>
+
+        <div class="panel">
+          <h3>Projetos salvos</h3>
+          <p class="hint">Histórico do que foi gerado pra cada empresa — inclusive as perguntas exatas usadas em cada formulário, mesmo que você edite os modelos depois.</p>
+          <div id="form-projects-list"><!-- preenchido via JS --></div>
         </div>
       </section>
 
@@ -446,15 +564,30 @@
             <div class="field">
               <label for="config-ai-provider">Provedor de IA</label>
               <select id="config-ai-provider">
-                <option value="anthropic">Claude (Anthropic) — recomendado</option>
+                <option value="gemini" selected>Gemini (Google AI Studio) — gratuito</option>
+                <option value="groq">Groq (Llama 3 / Mixtral) — gratuito</option>
+                <option value="claudecode">Claude Code (sem chave, usa seu plano) — recomendado</option>
+                <option value="anthropic">Claude (Anthropic) — pago, cobra por uso</option>
               </select>
+              <p class="hint">Por padrão o app usa opções gratuitas. Só selecione "Claude (Anthropic)" se quiser pagar por uso via chave de API — o app vai pedir confirmação antes de cada geração nesse caso.</p>
             </div>
             <div class="field">
-              <label for="config-ai-key">Chave da API de IA</label>
-              <input type="password" id="config-ai-key" placeholder="sk-ant-...">
-              <small>Crie em console.anthropic.com. A chave fica só no seu navegador. Requer rodar com <code>python server.py</code>.</small>
+              <label for="config-ai-key-gemini">Chave Gemini (Google AI Studio)</label>
+              <input type="password" id="config-ai-key-gemini" placeholder="AIzaSy...">
+              <small>Crie grátis em aistudio.google.com/app/apikey. Fica só no seu navegador.</small>
+            </div>
+            <div class="field">
+              <label for="config-ai-key-groq">Chave Groq</label>
+              <input type="password" id="config-ai-key-groq" placeholder="gsk_...">
+              <small>Crie grátis em console.groq.com/keys.</small>
+            </div>
+            <div class="field">
+              <label for="config-ai-key-anthropic">Chave Claude API (Anthropic) — paga</label>
+              <input type="password" id="config-ai-key-anthropic" placeholder="sk-ant-...">
+              <small>Crie em console.anthropic.com. Cobra por uso — o app pede confirmação antes de usar.</small>
             </div>
           </div>
+          <p class="hint">💡 Deixe todas as chaves salvas de uma vez: na hora de criar um site, você escolhe qual modelo usar direto no pop-up. Claude Code não precisa de chave (usa seu plano já logado no computador).</p>
         </div>
 
         <div class="panel">
@@ -464,6 +597,17 @@
               <label for="config-webhook">URL do Webhook (Make.com / Zapier)</label>
               <input type="text" id="config-webhook" placeholder="https://hook.us1.make.com/...">
               <small>Cada empresa coletada será enviada automaticamente para este webhook.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Formulários pós-venda</h3>
+          <div class="config-grid">
+            <div class="field">
+              <label for="config-agency-whatsapp">Seu WhatsApp (agência)</label>
+              <input type="text" id="config-agency-whatsapp" placeholder="(11) 99999-9999">
+              <small>Pra onde as respostas dos formulários gerados na aba "Formulários" são enviadas. Se deixar em branco, o formulário só mostra as respostas na tela pra copiar manualmente.</small>
             </div>
           </div>
         </div>
@@ -492,6 +636,7 @@
           </svg>
           Ver Ficha no Google
         </a>
+        <span class="site-action" id="modal-site-action"><button class="btn btn-site" id="btn-modal-create-site">🌐 Criar Site</button></span>
         <button class="btn btn-success" id="btn-modal-prospected">✅ Marcar como prospectada</button>
         <button class="btn btn-secondary" id="btn-modal-close-2">Fechar</button>
       </div>
@@ -508,8 +653,103 @@
       <div class="modal-body" id="crm-modal-body"><!-- preenchido via JS --></div>
       <div class="modal-footer">
         <a href="#" target="_blank" rel="noopener" class="btn btn-google" id="btn-crm-google">📍 Ver no Google</a>
+        <span class="site-action" id="crm-site-action"><button class="btn btn-site" id="btn-crm-create-site">🌐 Criar Site</button></span>
+        <button class="btn btn-secondary" id="btn-crm-message">💬 Mensagem</button>
         <button class="btn btn-danger-ghost" id="btn-crm-delete">🗑️ Remover do funil</button>
         <button class="btn btn-primary" id="btn-crm-save">💾 Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL PERSONALIZAR SITE ===================== -->
+  <div class="modal-overlay" id="site-options-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Personalizar Site</h3>
+        <button class="modal-close" id="btn-close-site-options">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">Escolha o que incluir neste site. Itens sem dado disponível para essa empresa ficam desmarcados automaticamente.</p>
+        <label class="checkbox"><input type="checkbox" id="opt-show-address" checked> Endereço físico e mapa</label>
+        <label class="checkbox"><input type="checkbox" id="opt-show-reviews" checked> Nota e avaliações do Google</label>
+        <label class="checkbox"><input type="checkbox" id="opt-show-photos" checked> Fotos reais do perfil</label>
+        <label class="checkbox"><input type="checkbox" id="opt-show-hours" checked> Horário de funcionamento</label>
+        <label class="checkbox"><input type="checkbox" id="opt-show-social" checked> Redes sociais (Instagram/Facebook)</label>
+        <div class="field" style="margin-top:10px">
+          <label for="opt-testimonials">Depoimentos</label>
+          <select id="opt-testimonials">
+            <option value="none">Não incluir</option>
+            <option value="google">Puxar avaliações reais do Google</option>
+            <option value="ai">Criar com IA</option>
+          </select>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label for="opt-density">Tamanho do site</label>
+          <select id="opt-density">
+            <option value="enxuto">Enxuto (direto ao ponto, poucas seções)</option>
+            <option value="mediano" selected>Mediano (equilíbrio entre informação e objetividade)</option>
+            <option value="completo">Completo (todas as seções de uma landing page de alta conversão)</option>
+            <option value="premium">Premium — Landing + Blog (4 artigos SEO, cada um em URL própria)</option>
+          </select>
+          <p class="hint" id="opt-density-premium-hint" style="display:none">Gera vários arquivos (index + blog + 4 artigos). Leva mais tempo (várias etapas de IA). Recomendado usar Claude Code ou Gemini como modelo.</p>
+        </div>
+        <label class="checkbox" style="margin-top:10px"><input type="checkbox" id="opt-booking-popup"> Pop-up de agendamento antes do WhatsApp (tipo de serviço + calendário)</label>
+        <label class="checkbox" style="margin-top:6px"><input type="checkbox" id="opt-contact-form"> Formulário de contato no site (nome + telefone + mensagem, envia pro WhatsApp)</label>
+
+        <div class="field" style="margin-top:14px">
+          <label>Logotipo</label>
+          <div class="seg-control" id="logo-mode">
+            <button type="button" class="seg-btn active" data-mode="create">✨ Criar do zero</button>
+            <button type="button" class="seg-btn" data-mode="upload">📤 Enviar minha logo</button>
+          </div>
+          <div id="logo-create-area" style="margin-top:8px">
+            <textarea id="logo-guidance" class="filter-input" rows="2" placeholder="Como você quer a logo? (opcional) — ex: só o nome em caixa alta com um floco de neve; ou as iniciais 'MS' num círculo; estilo moderno e minimalista..."></textarea>
+          </div>
+          <div id="logo-upload-area" style="display:none; margin-top:8px">
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+              📁 Escolher arquivo
+              <input type="file" id="logo-file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none">
+            </label>
+            <span class="hint" style="margin-left:10px">PNG com fundo transparente ou SVG dão o melhor resultado.</span>
+            <div id="logo-preview" style="margin-top:10px"></div>
+          </div>
+        </div>
+
+        <label class="checkbox" style="margin-top:6px"><input type="checkbox" id="opt-gallery-enabled"> Seção de Projetos / Trabalhos (galeria de imagens)</label>
+        <div id="gallery-config" style="display:none; margin:8px 0 0 26px;">
+          <div class="seg-control" id="gallery-source">
+            <button type="button" class="seg-btn active" data-src="google">📍 Coletar da ficha do Google</button>
+            <button type="button" class="seg-btn" data-src="upload">📤 Enviar minhas imagens</button>
+          </div>
+          <p class="hint" id="gallery-google-info" style="margin-top:8px"></p>
+          <div id="gallery-upload-area" style="display:none; margin-top:10px">
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+              📁 Escolher imagens
+              <input type="file" id="gallery-file-input" accept="image/jpeg,image/png,image/webp" multiple style="display:none">
+            </label>
+            <span class="hint" id="gallery-upload-count" style="margin-left:10px"></span>
+            <div class="gallery-thumbs" id="gallery-thumbs"></div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px">
+          <label for="opt-custom-instructions">✨ Instruções Adicionais de Personalização (IA)</label>
+          <textarea id="opt-custom-instructions" class="filter-input" rows="3" placeholder="Ex: Use um estilo escuro com tons de dourado; crie uma seção de Cupom com código DESCONTO10; adicione FAQ sobre atendimento a domicílio..."></textarea>
+        </div>
+
+        <div class="field" style="margin-top:14px">
+          <label for="opt-ai-provider">🤖 Modelo de IA para gerar este site</label>
+          <select id="opt-ai-provider">
+            <option value="claudecode">Claude Code (seu plano, sem chave)</option>
+            <option value="gemini">Gemini (gratuito)</option>
+            <option value="groq">Groq (gratuito)</option>
+            <option value="anthropic">Claude API (pago, cobra por uso)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-cancel-site-options">Cancelar</button>
+        <button class="btn btn-site" id="btn-confirm-site-options">🌐 Gerar Site</button>
       </div>
     </div>
   </div>

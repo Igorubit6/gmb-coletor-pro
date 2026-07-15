@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<meta property="og:title" content="{{BUSINESS_NAME}} - {{CITY}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root{
+  --primary:{{PRIMARY}};
+  --primary-rgb:{{PRIMARY_RGB}};
+  --primary-dark:{{PRIMARY_DARK}};
+  --accent:{{ACCENT}};
+  --accent-rgb:{{ACCENT_RGB}};
+  --accent-dark:{{ACCENT_DARK}};
+  --on-primary:{{ON_PRIMARY}};
+  --black:#1A1A1A;
+  --white:#FFFFFF;
+  --gray:#F5F5F5;
+  --gray-txt:#555555;
+  --wpp:#25D366;
+  --wpp-dk:#1da851;
+  --t:0.3s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',sans-serif;color:var(--black);line-height:1.6;overflow-x:hidden;background:var(--white)}
+h1,h2,h3,h4{font-family:'Bebas Neue',sans-serif;letter-spacing:.5px}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{width:90%;max-width:1180px;margin:0 auto}
+section{padding:80px 0}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:16px 32px;border:none;border-radius:8px;font-size:15px;cursor:pointer;transition:var(--t);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn-wpp{background:var(--wpp);box-shadow:0 8px 20px rgba(37,211,102,.3)}
+.btn-wpp:hover{background:var(--wpp-dk)}
+.btn-out{background:transparent;border:2px solid var(--white);color:var(--white);box-shadow:none}
+.btn-out:hover{background:var(--white);color:var(--black)}
+.sec-tag{color:var(--accent);font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+.sec-title{font-size:clamp(30px,4.5vw,48px);margin:8px 0 16px;text-transform:uppercase}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;width:100%;z-index:100;background:var(--primary)}
+.proto-badge{background:var(--black);color:var(--primary);text-align:center;font-weight:700;letter-spacing:.5px;font-size:11px;padding:5px 10px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:20px;position:relative}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;color:var(--on-primary);line-height:1.1}
+.logo small{display:block;font-size:9px;letter-spacing:2px;font-family:'Source Sans 3',sans-serif;font-weight:600;color:var(--accent-dark)}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{font-weight:600;font-size:14px;text-transform:uppercase;color:var(--on-primary);transition:var(--t)}
+.nav-links a:hover{color:var(--accent-dark)}
+.burger{display:none;background:none;border:none;font-size:26px;color:var(--on-primary);cursor:pointer;line-height:1}
+
+/* HERO (foto real do perfil do Google quando houver; senão gradiente) */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:150px;
+  background:linear-gradient(135deg, var(--black) 0%, var(--accent-dark) 100%);
+  background-size:cover;background-position:center;
+  color:#fff;
+}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 90% 0%, rgba(var(--primary-rgb),.18), transparent 60%)}
+.hero-in{position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(var(--primary-rgb),.15);border:1px solid rgba(var(--primary-rgb),.5);color:var(--primary);padding:8px 16px;border-radius:30px;font-size:13px;font-weight:700;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,6.5vw,68px);line-height:1.05;text-transform:uppercase;margin-bottom:16px}
+.hero h1 span{color:var(--primary)}
+.hero p{font-size:18px;color:#eee;max-width:560px;margin-bottom:30px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap}
+.hero-stats .s strong{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--primary);display:block;line-height:1}
+.hero-stats .s span{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#ccc}
+
+/* FEATURES BAR */
+.features{background:#111;padding:36px 0}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.feat-item{display:flex;align-items:center;gap:14px;color:#fff}
+.feat-item .ic-box{width:48px;height:48px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat-item .ic-box i{font-size:22px;color:#fff}
+.feat-item b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.3px}
+.feat-item span{font-size:12px;color:#aaa}
+
+/* SERVICES */
+.services{background:var(--white)}
+.serv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:44px}
+.serv-card{background:var(--gray);border-radius:14px;padding:32px 26px;transition:var(--t);border:1px solid #eee;text-align:left}
+.serv-card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.serv-card .ico{width:60px;height:60px;border-radius:12px;background:var(--primary);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.serv-card .ico i{font-size:26px;color:var(--black)}
+.serv-card h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}
+.serv-card p{color:var(--gray-txt);font-size:14.5px}
+
+/* ABOUT */
+.about{background:var(--black);color:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-panel{border-radius:16px;background:linear-gradient(135deg, rgba(var(--primary-rgb),.12), rgba(var(--accent-rgb),.12));border:1px solid rgba(255,255,255,.08);min-height:340px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-panel i{font-size:110px;color:rgba(var(--primary-rgb),.35)}
+.about-panel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.about-panel .tag{position:absolute;left:16px;bottom:16px;z-index:2;background:var(--primary);color:var(--black);font-weight:700;text-transform:uppercase;font-size:12px;padding:8px 14px;border-radius:8px}
+.about ul{list-style:none;margin-top:22px}
+.about li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.about li .n{font-family:'Bebas Neue',sans-serif;color:var(--primary);font-size:26px}
+.about li b{display:block;font-size:16px;text-transform:uppercase;margin-bottom:2px}
+.about li p{color:#bbb;font-size:14px}
+
+/* GALLERY (fotos reais do perfil do Google, quando houver 3+) */
+.gallery{background:var(--gray)}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.gal-grid a{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:block;border:1px solid #e5e5e5}
+.gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.gal-grid a:hover img{transform:scale(1.06)}
+
+/* LOCATION */
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:stretch}
+.loc-item{display:flex;gap:14px;align-items:flex-start;background:var(--gray);border-radius:12px;padding:20px;margin-bottom:16px}
+.loc-item .ic-box{width:42px;height:42px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.loc-item .ic-box i{color:#fff;font-size:18px}
+.loc-item b{display:block;text-transform:uppercase;font-size:13px;letter-spacing:.4px;margin-bottom:3px}
+.loc-item p,.loc-item a{color:var(--gray-txt);font-size:14px}
+.loc-item a:hover{color:var(--accent)}
+.loc-map{border-radius:12px;overflow:hidden;min-height:320px;border:1px solid #eee}
+.loc-map iframe{width:100%;height:100%;min-height:320px;border:0}
+
+/* REVIEWS */
+.rev-wrap{max-width:620px;margin:44px auto 0;text-align:center;background:var(--gray);border-radius:16px;padding:40px;border:1px solid #eee}
+.rev-wrap .big{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--accent);line-height:1}
+.rev-wrap .stars{margin:12px 0;color:var(--primary);font-size:22px}
+.rev-wrap p{color:var(--gray-txt);margin-bottom:20px}
+
+/* FAQ */
+.faq{background:var(--white)}
+.faq-list{max-width:760px;margin:40px auto 0;text-align:left}
+.faq-item{border-bottom:1px solid #eee}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 4px;cursor:pointer;font-weight:700;font-size:16px}
+.faq-q i{transition:var(--t);color:var(--accent);flex-shrink:0}
+.faq-item.open .faq-q i{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 4px 20px;color:var(--gray-txt);font-size:14.5px}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,var(--accent-dark),var(--black));color:#fff;text-align:center}
+.cta-band h2{font-size:clamp(28px,5vw,46px);margin-bottom:14px;text-transform:uppercase}
+.cta-band p{color:#eee;max-width:520px;margin:0 auto 26px}
+
+/* FOOTER */
+footer{background:var(--black);color:#ccc;padding:50px 0 26px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:34px}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;margin-bottom:10px;text-transform:uppercase}
+.foot-col h4{font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:#fff;margin-bottom:14px;font-family:'Source Sans 3',sans-serif;font-weight:700}
+.foot-col a,.foot-col p{display:block;color:#aaa;font-size:14px;margin-bottom:8px}
+.foot-col a:hover{color:var(--primary)}
+.foot-soc{display:flex;gap:12px;margin-top:14px}
+.foot-soc a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#fff;transition:var(--t)}
+.foot-soc a:hover{background:var(--accent)}
+.foot-bottom{text-align:center;color:#777;font-size:12.5px;border-top:1px solid rgba(255,255,255,.08);padding-top:20px}
+
+/* FAB */
+.wa-float{position:fixed;bottom:24px;right:24px;width:60px;height:60px;border-radius:50%;background:var(--wpp);display:flex;align-items:center;justify-content:center;z-index:90;box-shadow:0 8px 26px rgba(37,211,102,.45);transition:var(--t);animation:pulse 2.2s infinite;color:#fff}
+.wa-float.alt{background:var(--accent);box-shadow:0 8px 26px rgba(var(--accent-rgb),.45);animation:none}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float i{font-size:30px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* ===== RESPONSIVO: 1024 / 768 / 480 ===== */
+@media(max-width:1024px){
+  .about-grid,.loc-grid{grid-template-columns:1fr}
+  .about-panel{min-height:260px}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;flex-direction:column;background:var(--primary);padding:20px;gap:16px;z-index:50}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .hero{padding-top:130px}
+  section{padding:60px 0}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{justify-content:center}
+  .hero-stats{gap:0;justify-content:space-between}
+  .hero-stats .s{flex:1;text-align:center}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr;text-align:center}
+  .foot-soc{justify-content:center}
+  .cta-band .btn{width:100%;justify-content:center}
+  .gal-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .feat-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr}
+  .hero h1{font-size:40px}
+  .hero-stats .s strong{font-size:26px}
+  .btn{padding:14px 22px;font-size:14px}
+  .wa-float{width:54px;height:54px;bottom:18px;right:18px}
+  .wa-float i{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="proto-badge">PROTÓTIPO GERADO AUTOMATICAMENTE A PARTIR DO GOOGLE MEU NEGÓCIO — apresentação comercial</div>
+  <div class="container nav">
+    <div class="logo">{{BUSINESS_NAME_UPPER}}<small>{{CATEGORY_UPPER}}</small></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#local">Local</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+    </ul>
+    <a class="btn btn-wpp" href="{{CTA_HREF}}" target="_blank" rel="noopener"><i class="ph-bold {{CTA_ICON}}"></i> {{CTA_LABEL}}</a>
+    <button class="burger" id="burger" aria-label="menu"><i class="ph-bold ph-list"></i></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="{{HERO_BG_INLINE}}">
+  <div class="container hero-in">
+    <span class="hero-badge"><i class="ph-fill {{HERO_BADGE_ICON}}"></i> {{HERO_BADGE_TEXT}}</span>
+    <h1>{{HERO_HEADLINE}}<br><span>{{HERO_SUBHEAD}}</span></h1>
+    <p>{{HERO_PARAGRAPH}}</p>
+    <div class="hero-cta">
+      <a class="btn btn-wpp" href="{{CTA_HREF}}" target="_blank" rel="noopener"><i class="ph-bold {{CTA_ICON}}"></i> {{CTA_LABEL}}</a>
+      <a class="btn btn-out" href="#servicos">Ver Serviços</a>
+    </div>
+    <div class="hero-stats">{{HERO_STATS}}</div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="container feat-grid">
+    {{FEATURES_BAR}}
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicos">
+  <div class="container center">
+    <span class="sec-tag">Nossos Serviços</span>
+    <h2 class="sec-title">O Que Fazemos Por Você</h2>
+    <p style="color:var(--gray-txt);max-width:560px;margin:0 auto">Conheça o que a {{BUSINESS_NAME}} oferece, com qualidade e atenção aos detalhes.</p>
+    <div class="serv-grid">
+      {{SERVICE_CARDS}}
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-panel">
+      {{ABOUT_PANEL_CONTENT}}
+      <span class="tag">{{CATEGORY}}</span>
+    </div>
+    <div>
+      <span class="sec-tag" style="color:var(--primary)">Quem Somos</span>
+      <h2 class="sec-title">Qualidade Que Faz a Diferença</h2>
+      <p style="color:#ddd">{{ABOUT_TEXT}}</p>
+      <ul>
+        <li><span class="n">01</span><div><b>Qualidade no Atendimento</b><p>Sempre buscando o melhor padrão em tudo o que fazemos.</p></div></li>
+        <li><span class="n">02</span><div><b>Compromisso com o Cliente</b><p>Atenção de verdade do primeiro contato até o fechamento.</p></div></li>
+        <li><span class="n">03</span><div><b>{{ABOUT_ITEM_3_TITLE}}</b><p>{{ABOUT_ITEM_3_TEXT}}</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{{GALLERY_SECTION}}
+
+<!-- REVIEWS -->
+<section id="avaliacoes">
+  <div class="container center">
+    <span class="sec-tag">Avaliações Reais</span>
+    <h2 class="sec-title">O Que Dizem No Google</h2>
+    <div class="rev-wrap">
+      <div class="big">{{RATING}}</div>
+      <div class="stars">{{REVIEW_STARS}}</div>
+      <p>{{REVIEWS_LINE}}</p>
+      {{GOOGLE_REVIEWS_LINK}}
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="local">
+  <div class="container">
+    <div class="center" style="margin-bottom:40px">
+      <span class="sec-tag">Onde Estamos</span>
+      <h2 class="sec-title">Venha Nos Visitar</h2>
+    </div>
+    <div class="loc-grid">
+      <div>
+        <div class="loc-item"><span class="ic-box"><i class="ph-bold ph-map-pin"></i></span><div><b>Endereço</b><p>{{ADDRESS_LINE_1}}{{ADDRESS_LINE_2}}</p></div></div>
+        {{PHONE_ITEM}}
+        {{INSTAGRAM_ITEM}}
+        <div class="loc-item"><span class="ic-box"><i class="ph-bold ph-clock"></i></span><div><b>Horário</b><p>{{HOURS_TEXT}}</p></div></div>
+      </div>
+      <div class="loc-map">
+        <iframe src="https://www.google.com/maps?q={{MAPS_QUERY}}&output=embed" loading="lazy" title="Localização {{BUSINESS_NAME}}"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container center">
+    <span class="sec-tag">Dúvidas Frequentes</span>
+    <h2 class="sec-title">Perguntas Frequentes</h2>
+    <div class="faq-list">
+      {{FAQ_ITEMS}}
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="container">
+    <h2>Pronto Para <span style="color:var(--primary)">Falar Com a Gente?</span></h2>
+    <p>Clique no botão abaixo e fale agora mesmo com a {{BUSINESS_NAME}}.</p>
+    <a class="btn btn-wpp" href="{{CTA_HREF}}" target="_blank" rel="noopener" style="font-size:17px;padding:18px 40px"><i class="ph-bold {{CTA_ICON}}"></i> {{CTA_LABEL}}</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">{{BUSINESS_NAME_UPPER}}</div>
+        <p style="max-width:280px">{{CATEGORY}} em {{CITY}}.</p>
+        <div class="foot-soc">{{PHONE_FOOTER_ICON}}{{INSTAGRAM_FOOTER_ICON}}{{GOOGLE_FOOTER_ICON}}</div>
+      </div>
+      <div class="foot-col">
+        <h4>Navegação</h4>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#local">Local</a>
+        <a href="#faq">Dúvidas</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <p>{{ADDRESS_LINE_1}}</p>
+        <p>{{PHONE_DISPLAY_LINE}}</p>
+      </div>
+    </div>
+    <div class="foot-bottom">© {{YEAR}} {{BUSINESS_NAME}} · {{CITY}} · Protótipo gerado via GMB Coletor Pro</div>
+  </div>
+</footer>
+
+<!-- FAB -->
+<a class="wa-float {{FLOAT_CLASS}}" href="{{CTA_HREF}}" target="_blank" rel="noopener" title="{{CTA_LABEL}}">
+  <i class="ph-fill {{CTA_ICON}}"></i>
+</a>
+
+<script>
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    const answer=item.querySelector('.faq-a');
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>{
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight=null;
+    });
+    if(!wasOpen){
+      item.classList.add('open');
+      answer.style.maxHeight=answer.scrollHeight+'px';
+    }
+  });
+});
+</script>
+</body>
+</html>
